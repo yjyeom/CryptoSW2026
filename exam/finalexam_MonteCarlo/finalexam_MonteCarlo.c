@@ -112,13 +112,34 @@ void MonteCarlo_exam_1() {
     }
 	double rate = (double)count / (double)N;
     printf("Monte Carlo value(N=%d) : %8.6f\n", N, rate);
- 
+    printf("Approximation of integral x^2 from 1 to 2 = %8.5f\n", 4.0 * rate);
+ }
+
+void MonteCarlo_exam_2() {
+    double a = 1.0, b = 2.0;
+    double c = 0.0, d = 4.0;
+    int N = 100000;
+    int count = 0;
+    double sum;
+
+    for (int i = 0; i < N; i++) {
+        u32 rand_x = RBG_Getrand32();
+        u32 rand_y = RBG_Getrand32();
+        double x = a + (b - a) * ((double)rand_x / (double)UINT32_MAX);
+        double y = c + (d - c) * ((double)rand_y / (double)UINT32_MAX);
+        if (y * y * x <= 1) {
+            count++;
+        }
+    }
+    double rate = (double)count / (double)N;
+    printf("Monte Carlo value(N=%d) : %8.6f\n", N, rate);
+    printf("Approximation of sqrt(2) = %8.5f\n", 2.0 * rate + 1);
 }
 
 int main()
 {
 
-    RBG_SetSeed((byte*)"1234567890123459");
+    RBG_SetSeed((byte*)"1234567890123456");
 
 
     //MonteCarlo_pi_test();
@@ -126,5 +147,8 @@ int main()
     //MonteCarlo_integral_test();
 
     MonteCarlo_exam_1();
+
+    MonteCarlo_exam_2();    
+    MonteCarlo_exam_2();
 }
 
